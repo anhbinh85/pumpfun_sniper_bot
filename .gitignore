@@ -1,0 +1,64 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+*.pyc
+*.pyo
+*.pyd
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Virtual environments
+.venv
+venv/
+ENV/
+env/
+
+# Environment variables and secrets (CRITICAL - DO NOT COMMIT!)
+.env
+.env.local
+.env.*.local
+# Keep .env.example as a template
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+sniper_bot.db
+
+# Log files
+*.log
+logs/
+*.log.*
+
+# Process ID files
+*.pid
+
+# Test results and data files (may contain sensitive data)
+*_test_results_*.json
+*_check_*.json
+all_tokens_links_check_*.json
+rejected_tokens_check_*.json
+twitter_kaito_api_test_results_*.json
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+*.cache
+.cache/

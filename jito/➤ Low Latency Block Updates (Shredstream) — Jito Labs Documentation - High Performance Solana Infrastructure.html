@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../" data-readthedocs-tool="sphinx" data-readthedocs-tool-theme="readthedocs"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>➤ Low Latency Block Updates (Shredstream) — Jito Labs Documentation - High Performance Solana Infrastructure</title>
+      <style type="text/css">:root, :host {
+  --fa-font-solid: normal 900 1em/1 "Font Awesome 7 Free";
+  --fa-font-regular: normal 400 1em/1 "Font Awesome 7 Free";
+  --fa-font-light: normal 300 1em/1 "Font Awesome 7 Pro";
+  --fa-font-thin: normal 100 1em/1 "Font Awesome 7 Pro";
+  --fa-font-duotone: normal 900 1em/1 "Font Awesome 7 Duotone";
+  --fa-font-duotone-regular: normal 400 1em/1 "Font Awesome 7 Duotone";
+  --fa-font-duotone-light: normal 300 1em/1 "Font Awesome 7 Duotone";
+  --fa-font-duotone-thin: normal 100 1em/1 "Font Awesome 7 Duotone";
+  --fa-font-brands: normal 400 1em/1 "Font Awesome 7 Brands";
+  --fa-font-sharp-solid: normal 900 1em/1 "Font Awesome 7 Sharp";
+  --fa-font-sharp-regular: normal 400 1em/1 "Font Awesome 7 Sharp";
+  --fa-font-sharp-light: normal 300 1em/1 "Font Awesome 7 Sharp";
+  --fa-font-sharp-thin: normal 100 1em/1 "Font Awesome 7 Sharp";
+  --fa-font-sharp-duotone-solid: normal 900 1em/1 "Font Awesome 7 Sharp Duotone";
+  --fa-font-sharp-duotone-regular: normal 400 1em/1 "Font Awesome 7 Sharp Duotone";
+  --fa-font-sharp-duotone-light: normal 300 1em/1 "Font Awesome 7 Sharp Duotone";
+  --fa-font-sharp-duotone-thin: normal 100 1em/1 "Font Awesome 7 Sharp Duotone";
+  --fa-font-slab-regular: normal 400 1em/1 "Font Awesome 7 Slab";
+  --fa-font-slab-press-regular: normal 400 1em/1 "Font Awesome 7 Slab Press";
+  --fa-font-whiteboard-semibold: normal 600 1em/1 "Font Awesome 7 Whiteboard";
+  --fa-font-thumbprint-light: normal 300 1em/1 "Font Awesome 7 Thumbprint";
+  --fa-font-notdog-solid: normal 900 1em/1 "Font Awesome 7 Notdog";
+  --fa-font-notdog-duo-solid: normal 900 1em/1 "Font Awesome 7 Notdog Duo";
+  --fa-font-etch-solid: normal 900 1em/1 "Font Awesome 7 Etch";
+  --fa-font-jelly-regular: normal 400 1em/1 "Font Awesome 7 Jelly";
+  --fa-font-jelly-fill-regular: normal 400 1em/1 "Font Awesome 7 Jelly Fill";
+  --fa-font-jelly-duo-regular: normal 400 1em/1 "Font Awesome 7 Jelly Duo";
+  --fa-font-chisel-regular: normal 400 1em/1 "Font Awesome 7 Chisel";
+  --fa-font-utility-semibold: normal 600 1em/1 "Font Awesome 7 Utility";
+  --fa-font-utility-duo-semibold: normal 600 1em/1 "Font Awesome 7 Utility Duo";
+  --fa-font-utility-fill-semibold: normal 600 1em/1 "Font Awesome 7 Utility Fill";
+}
+
+.svg-inline--fa {
+  box-sizing: content-box;
+  display: var(--fa-display, inline-block);
+  height: 1em;
+  overflow: visible;
+  vertical-align: -0.125em;
+  width: var(--fa-width, 1.25em);
+}
+.svg-inline--fa.fa-2xs {
+  vertical-align: 0.1em;
+}
+.svg-inline--fa.fa-xs {
+  vertical-align: 0em;
+}
+.svg-inline--fa.fa-sm {
+  vertical-align: -0.0714285714em;
+}
+.svg-inline--fa.fa-lg {
+  vertical-align: -0.2em;
+}
+.svg-inline--fa.fa-xl {
+  vertical-align: -0.25em;
+}
+.svg-inline--fa.fa-2xl {
+  vertical-align: -0.3125em;
+}
+.svg-inline--fa.fa-pull-left,
+.svg-inline--fa .fa-pull-start {
+  float: inline-start;
+  margin-inline-end: var(--fa-pull-margin, 0.3em);
+}
+.svg-inline--fa.fa-pull-right,
+.svg-inline--fa .fa-pull-end {
+  float: inline-end;
+  margin-inline-start: var(--fa-pull-margin, 0.3em);
+}
+.svg-inline--fa.fa-li {
+  width: var(--fa-li-width, 2em);
+  inset-inline-start: calc(-1 * var(--fa-li-width, 2em));
+  inset-block-start: 0.25em; /* syncing vertical alignment with Web Font rendering */
+}
+
+.fa-layers-counter, .fa-layers-text {
+  display: inline-block;
+  position: absolute;
+  text-align: center;
+}
+
+.fa-layers {
+  display: inline-block;
+  height: 1em;
+  position: relative;
+  text-align: center;
+  vertical-align: -0.125em;
+  width: var(--fa-width, 1.25em);
+}
+.fa-layers .svg-inline--fa {
+  inset: 0;
+  margin: auto;
+  position: absolute;
+  transform-origin: center center;
+}
+
+.fa-layers-text {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+}
+
+.fa-layers-counter {
+  background-color: var(--fa-counter-background-color, #ff253a);
+  border-radius: var(--fa-counter-border-radius, 1em);
+  box-sizing: border-box;
+  color: var(--fa-inverse, #fff);
+  line-height: var(--fa-counter-line-height, 1);
+  max-width: var(--fa-counter-max-width, 5em);
+  min-width: var(--fa-counter-min-width, 1.5em);
+  overflow: hidden;
+  padding: var(--fa-counter-padding, 0.25em 0.5em);
+  right: var(--fa-right, 0);
+  text-overflow: ellipsis;
+  top: var(--fa-top, 0);
+  transform: scale(var(--fa-counter-scale, 0.25));
+  transform-origin: top right;
+}
+
+.fa-layers-bottom-right {
+  bottom: var(--fa-bottom, 0);
+  right: var(--fa-right, 0);
+  top: auto;
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: bottom right;
+}
+
+.fa-layers-bottom-left {
+  bottom: var(--fa-bottom, 0);
+  left: var(--fa-left, 0);
+  right: auto;
+  top: auto;
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: bottom left;
+}
+
+.fa-layers-top-right {
+  top: var(--fa-top, 0);
+  right: var(--fa-right, 0);
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: top right;
+}
+
+.fa-layers-top-left {
+  left: var(--fa-left, 0);
+  right: auto;
+  top: var(--fa-top, 0);
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: top left;
+}
+
+.fa-1x {
+  font-size: 1em;
+}
+
+.fa-2x {
+  font-size: 2em;
+}
+
+.fa-3x {
+  font-size: 3em;
+}
+
+.fa-4x {
+  font-size: 4em;
+}
+
+.fa-5x {
+  font-size: 5em;
+}
+
+.fa-6x {
+  font-size: 6em;
+}
+
+.fa-7x {
+  font-size: 7em;
+}
+
+.fa-8x {
+  font-size: 8em;
+}
+
+.fa-9x {
+  font-size: 9em;
+}
+
+.fa-10x {
+  font-size: 10em;
+}
+
+.fa-2xs {
+  font-size: calc(10 / 16 * 1em); /* converts a 10px size into an em-based value that's relative to the scale's 16px base */
+  line-height: calc(1 / 10 * 1em); /* sets the line-height of the icon back to that of it's parent */
+  vertical-align: calc((6 / 10 - 0.375) * 1em); /* vertically centers the icon taking into account the surrounding text's descender */
+}
+
+.fa-xs {
+  font-size: calc(12 / 16 * 1em); /* converts a 12px size into an em-based value that's relative to the scale's 16px base */
+  line-height: calc(1 / 12 * 1em); /* sets the line-height of the icon back to that of it's parent */
+  vertical-align: calc((6 / 12 - 0.375) * 1em); /* vertically centers the icon taking into account the surrounding text's descender */
+}
+
+.fa-sm {
+  font-size: calc(14 / 16 * 1em); /* converts a 14px size into an em-based value that's relative to the scale's 16px base */
+  line-height: calc(1 / 14 * 1em); /* sets the line-height of the icon back to that of it's parent */
+  vertical-align: calc((6 / 14 - 0.375) * 1em); /* vertically centers the icon taking into account the surrounding text's descender */
+}
+
+.fa-lg {
+  font-size: calc(20 / 16 * 1em); /* converts a 20px size into an em-based value that's relative to the scale's 16px base */
+  line-height: calc(1 / 20 * 1em); /* sets the line-height of the icon back to that of it's parent */
+  vertical-align: calc((6 / 20 - 0.375) * 1em); /* vertically centers the icon taking into account the surrounding text's descender */
+}
+
+.fa-xl {
+  font-size: calc(24 / 16 * 1em); /* converts a 24px size into an em-based value that's relative to the scale's 16px base */
+  line-height: calc(1 / 24 * 1em); /* sets the line-height of the icon back to that of it's parent */
+  vertical-align: calc((6 / 24 - 0.375) * 1em); /* vertically centers the icon taking into account the surrounding text's descender */
+}
+
+.fa-2xl {
+  font-size: calc(32 / 16 * 1em); /* converts a 32px size into an em-based value that's relative to the scale's 16px base */
+  line-height: calc(1 / 32 * 1em); /* sets the line-height of the icon back to that of it's parent */
+  vertical-align: calc((6 / 32 - 0.375) * 1em); /* vertically centers the icon taking into account the surrounding text's descender */
+}
+
+.fa-width-auto {
+  --fa-width: auto;
+}
+
+.fa-fw,
+.fa-width-fixed {
+  --fa-width: 1.25em;
+}
+
+.fa-ul {
+  list-style-type: none;
+  margin-inline-start: var(--fa-li-margin, 2.5em);
+  padding-inline-start: 0;
+}
+.fa-ul > li {
+  position: relative;
+}
+
+.fa-li {
+  inset-inline-start: calc(-1 * var(--fa-li-width, 2em));
+  position: absolute;
+  text-align: center;
+  width: var(--fa-li-width, 2em);
+  line-height: inherit;
+}
+
+/* Heads Up: Bordered Icons will not be supported in the future!
+  - This feature will be deprecated in the next major release of Font Awesome (v8)!
+  - You may continue to use it in this version *v7), but it will not be supported in Font Awesome v8.
+*/
+/* Notes:
+* --@{v.$css-prefix}-border-width = 1/16 by default (to render as ~1px based on a 16px default font-size)
+* --@{v.$css-prefix}-border-padding =
+  ** 3/16 for vertical padding (to give ~2px of vertical whitespace around an icon considering it's vertical alignment)
+  ** 4/16 for horizontal padding (to give ~4px of horizontal whitespace around an icon)
+*/
+.fa-border {
+  border-color: var(--fa-border-color, #eee);
+  border-radius: var(--fa-border-radius, 0.1em);
+  border-style: var(--fa-border-style, solid);
+  border-width: var(--fa-border-width, 0.0625em);
+  box-sizing: var(--fa-border-box-sizing, content-box);
+  padding: var(--fa-border-padding, 0.1875em 0.25em);
+}
+
+.fa-pull-left,
+.fa-pull-start {
+  float: inline-start;
+  margin-inline-end: var(--fa-pull-margin, 0.3em);
+}
+
+.fa-pull-right,
+.fa-pull-end {
+  float: inline-end;
+  margin-inline-start: var(--fa-pull-margin, 0.3em);
+}
+
+.fa-beat {
+  animation-name: fa-beat;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, ease-in-out);
+}
+
+.fa-bounce {
+  animation-name: fa-bounce;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.28, 0.84, 0.42, 1));
+}
+
+.fa-fade {
+  animation-name: fa-fade;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.4, 0, 0.6, 1));
+}
+
+.fa-beat-fade {
+  animation-name: fa-beat-fade;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.4, 0, 0.6, 1));
+}
+
+.fa-flip {
+  animation-name: fa-flip;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, ease-in-out);
+}
+
+.fa-shake {
+  animation-name: fa-shake;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, linear);
+}
+
+.fa-spin {
+  animation-name: fa-spin;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 2s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, linear);
+}
+
+.fa-spin-reverse {
+  --fa-animation-direction: reverse;
+}
+
+.fa-pulse,
+.fa-spin-pulse {
+  animation-name: fa-spin;
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, steps(8));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fa-beat,
+  .fa-bounce,
+  .fa-fade,
+  .fa-beat-fade,
+  .fa-flip,
+  .fa-pulse,
+  .fa-shake,
+  .fa-spin,
+  .fa-spin-pulse {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@keyframes fa-beat {
+  0%, 90% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(var(--fa-beat-scale, 1.25));
+  }
+}
+@keyframes fa-bounce {
+  0% {
+    transform: scale(1, 1) translateY(0);
+  }
+  10% {
+    transform: scale(var(--fa-bounce-start-scale-x, 1.1), var(--fa-bounce-start-scale-y, 0.9)) translateY(0);
+  }
+  30% {
+    transform: scale(var(--fa-bounce-jump-scale-x, 0.9), var(--fa-bounce-jump-scale-y, 1.1)) translateY(var(--fa-bounce-height, -0.5em));
+  }
+  50% {
+    transform: scale(var(--fa-bounce-land-scale-x, 1.05), var(--fa-bounce-land-scale-y, 0.95)) translateY(0);
+  }
+  57% {
+    transform: scale(1, 1) translateY(var(--fa-bounce-rebound, -0.125em));
+  }
+  64% {
+    transform: scale(1, 1) translateY(0);
+  }
+  100% {
+    transform: scale(1, 1) translateY(0);
+  }
+}
+@keyframes fa-fade {
+  50% {
+    opacity: var(--fa-fade-opacity, 0.4);
+  }
+}
+@keyframes fa-beat-fade {
+  0%, 100% {
+    opacity: var(--fa-beat-fade-opacity, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(var(--fa-beat-fade-scale, 1.125));
+  }
+}
+@keyframes fa-flip {
+  50% {
+    transform: rotate3d(var(--fa-flip-x, 0), var(--fa-flip-y, 1), var(--fa-flip-z, 0), var(--fa-flip-angle, -180deg));
+  }
+}
+@keyframes fa-shake {
+  0% {
+    transform: rotate(-15deg);
+  }
+  4% {
+    transform: rotate(15deg);
+  }
+  8%, 24% {
+    transform: rotate(-18deg);
+  }
+  12%, 28% {
+    transform: rotate(18deg);
+  }
+  16% {
+    transform: rotate(-22deg);
+  }
+  20% {
+    transform: rotate(22deg);
+  }
+  32% {
+    transform: rotate(-12deg);
+  }
+  36% {
+    transform: rotate(12deg);
+  }
+  40%, 100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes fa-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.fa-rotate-90 {
+  transform: rotate(90deg);
+}
+
+.fa-rotate-180 {
+  transform: rotate(180deg);
+}
+
+.fa-rotate-270 {
+  transform: rotate(270deg);
+}
+
+.fa-flip-horizontal {
+  transform: scale(-1, 1);
+}
+
+.fa-flip-vertical {
+  transform: scale(1, -1);
+}
+
+.fa-flip-both,
+.fa-flip-horizontal.fa-flip-vertical {
+  transform: scale(-1, -1);
+}
+
+.fa-rotate-by {
+  transform: rotate(var(--fa-rotate-angle, 0));
+}
+
+.svg-inline--fa .fa-primary {
+  fill: var(--fa-primary-color, currentColor);
+  opacity: var(--fa-primary-opacity, 1);
+}
+
+.svg-inline--fa .fa-secondary {
+  fill: var(--fa-secondary-color, currentColor);
+  opacity: var(--fa-secondary-opacity, 0.4);
+}
+
+.svg-inline--fa.fa-swap-opacity .fa-primary {
+  opacity: var(--fa-secondary-opacity, 0.4);
+}
+
+.svg-inline--fa.fa-swap-opacity .fa-secondary {
+  opacity: var(--fa-primary-opacity, 1);
+}
+
+.svg-inline--fa mask .fa-primary,
+.svg-inline--fa mask .fa-secondary {
+  fill: black;
+}
+
+.svg-inline--fa.fa-inverse {
+  fill: var(--fa-inverse, #fff);
+}
+
+.fa-stack {
+  display: inline-block;
+  height: 2em;
+  line-height: 2em;
+  position: relative;
+  vertical-align: middle;
+  width: 2.5em;
+}
+
+.fa-inverse {
+  color: var(--fa-inverse, #fff);
+}
+
+.svg-inline--fa.fa-stack-1x {
+  --fa-width: 1.25em;
+  height: 1em;
+  width: var(--fa-width);
+}
+.svg-inline--fa.fa-stack-2x {
+  --fa-width: 2.5em;
+  height: 2em;
+  width: var(--fa-width);
+}
+
+.fa-stack-1x,
+.fa-stack-2x {
+  inset: 0;
+  margin: auto;
+  position: absolute;
+  z-index: var(--fa-stack-z-index, auto);
+}</style><link rel="stylesheet" type="text/css" href="%E2%9E%A4%20Low%20Latency%20Block%20Updates%20(Shredstream)%20%E2%80%94%20Jito%20Labs%20Documentation%20-%20High%20Performance%20Solana%20Infrastructure_files/pygments.css">
+      <link rel="stylesheet" type="text/css" href="%E2%9E%A4%20Low%20Latency%20Block%20Updates%20(Shredstream)%20%E2%80%94%20Jito%20Labs%20Documentation%20-%20High%20Performance%20Solana%20Infrastructure_files/theme.css">
+      <link rel="stylesheet" type="text/css" href="%E2%9E%A4%20Low%20Latency%20Block%20Updates%20(Shredstream)%20%E2%80%94%20Jito%20Labs%20Documentation%20-%20High%20Performance%20Solana%20Infrastructure_files/copybutton.css">
+      <link rel="stylesheet" type="text/css" href="%E2%9E%A4%20Low%20Latency%20Block%20Updates%20(Shredstream)%20%E2%80%94%20Jito%20Labs%20Documentation%20-%20High%20Performance%20Solana%20Infrastructure_files/sphinx-design.min.css">
+
+  
+    <link rel="shortcut icon" href="%E2%9E%A4%20Low%20Latency%20Block%20Updates%20(Shredstream)%20%E2%80%94%20Jito%20Labs%20Documentation%20-%20High%20Performance%20Solana%20Infrastructure_files/Jitolabs_Logo_White.webp">
+    <link rel="canonical" href="https://docs.jito.wtf/lowlatencytxnfeed/">
+      <script src="%E2%9E%A4%20Low%20Latency%20Block%20Updates%20(Shredstream)%20%E2%80%94%20Jito%20Labs%20Documentation%20-%20High%20Performance%20Solana%20Infrastructure_files/jquery.js"></script>
+      <script src="%E2%9E%A4%20Low%20Latency%20Block%20Updates%20(Shredstream)%20%E2%80%94%20Jito%20Labs%20Documentation%20-%20High%20Performance%20Solana%20Infrastructure_files/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="%E2%9E%A4%20Low%20Latency%20Block%20Updates%20(Shredstream)%20%E2%80%94%20Jito%20Labs%20Documentation%20-%20High%20Performance%20Solana%20Infrastructure_files/documentation_options.js"></script>
+      <script src="%E2%9E%A4%20Low%20Latency%20Block%20Updates%20(Shredstream)%20%E2%80%94%20Jito%20Labs%20Documentation%20-%20High%20Performance%20Solana%20Infrastructure_files/doctools.js"></script>
+      <script src="%E2%9E%A4%20Low%20Latency%20Block%20Updates%20(Shredstream)%20%E2%80%94%20Jito%20Labs%20Documentation%20-%20High%20Performance%20Solana%20Infrastructure_files/sphinx_highlight.js"></script>
+      <script src="%E2%9E%A4%20Low%20Latency%20Block%20Updates%20(Shredstream)%20%E2%80%94%20Jito%20Labs%20Documentation%20-%20High%20Performance%20Solana%20Infrastructure_files/clipboard.min.js"></script>
+      <script src="%E2%9E%A4%20Low%20Latency%20Block%20Updates%20(Shredstream)%20%E2%80%94%20Jito%20Labs%20Documentation%20-%20High%20Performance%20Solana%20Infrastructure_files/copybutton.js"></script>
+      <script src="%E2%9E%A4%20Low%20Latency%20Block%20Updates%20(Shredstream)%20%E2%80%94%20Jito%20Labs%20Documentation%20-%20High%20Performance%20Solana%20Infrastructure_files/design-tabs.js"></script>
+    <script src="%E2%9E%A4%20Low%20Latency%20Block%20Updates%20(Shredstream)%20%E2%80%94%20Jito%20Labs%20Documentation%20-%20High%20Performance%20Solana%20Infrastructure_files/theme.js"></script>
+    <script src="%E2%9E%A4%20Low%20Latency%20Block%20Updates%20(Shredstream)%20%E2%80%94%20Jito%20Labs%20Documentation%20-%20High%20Performance%20Solana%20Infrastructure_files/versions.js"></script>
+    <link rel="search" type="application/opensearchdescription+xml" title="Search within Jito Labs Documentation - High Performance Solana Infrastructure" href="https://docs.jito.wtf/_static/opensearch.xml">
+    <link rel="index" title="Index" href="https://docs.jito.wtf/genindex/">
+    <link rel="search" title="Search" href="https://docs.jito.wtf/search/">
+    <link rel="next" title="⚖️ Legal" href="https://docs.jito.wtf/legal/">
+    <link rel="prev" title="⚡ Low Latency Transaction Send" href="https://docs.jito.wtf/lowlatencytxnsend/"> 
+<script async="" type="text/javascript" src="%E2%9E%A4%20Low%20Latency%20Block%20Updates%20(Shredstream)%20%E2%80%94%20Jito%20Labs%20Documentation%20-%20High%20Performance%20Solana%20Infrastructure_files/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="jito-docs"><meta name="readthedocs-version-slug" content="latest"><meta name="readthedocs-resolver-filename" content="/lowlatencytxnfeed/"><meta name="readthedocs-http-status" content="200"></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" style="background: #0a0a0a">
+
+          
+          
+          <a href="https://docs.jito.wtf/">
+            
+              <img src="%E2%9E%A4%20Low%20Latency%20Block%20Updates%20(Shredstream)%20%E2%80%94%20Jito%20Labs%20Documentation%20-%20High%20Performance%20Solana%20Infrastructure_files/Jitolabs_Logo_White.webp" class="logo" alt="Logo">
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch">
+    <select>
+      
+        <option value="latest" selected="selected" data-url="https://docs.jito.wtf/">
+              latest
+          </option>
+    </select>
+  </div>
+                
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search/" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current" aria-expanded="true">
+<li class="toctree-l1"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/"><button class="toctree-expand" title="Open/close menu"></button>⚡ Low Latency Transaction Send</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#system-overview"><button class="toctree-expand" title="Open/close menu"></button>System Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#how-does-the-system-work">🌐 How does the system work?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#what-are-bundles">💼 What are bundles?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#how-do-bundles-work">📬 How do Bundles work?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#what-is-the-auction">⚖️ What is the auction?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#api"><button class="toctree-expand" title="Open/close menu"></button>API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#transactions-api-v1-transactions"><button class="toctree-expand" title="Open/close menu"></button>📨 Transactions(<code class="docutils literal notranslate"><span class="pre">/api/v1/transactions</span></code>)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#sendtransaction"><button class="toctree-expand" title="Open/close menu"></button>sendTransaction</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#request">Request</a></li>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#transaction-request-example-base64">Transaction Request Example base64</a></li>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#transaction-request-example-base58">Transaction Request Example base58</a></li>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#response">Response</a></li>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#response-example">Response Example</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#json-rpc-authentication-uuid">JSON-RPC Authentication (UUID):</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#bundles-api-v1"><button class="toctree-expand" title="Open/close menu"></button>💼 Bundles (<code class="docutils literal notranslate"><span class="pre">/api/v1</span></code>)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#sendbundle"><button class="toctree-expand" title="Open/close menu"></button>sendBundle</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#id2">Request</a></li>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#bundle-request-example-base64">Bundle Request Example base64</a></li>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#bundle-request-example-base58">Bundle Request Example base58</a></li>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#id3">Response</a></li>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#id4">Response Example</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#getbundlestatuses"><button class="toctree-expand" title="Open/close menu"></button>getBundleStatuses</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#id5">Request</a></li>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#request-example">Request Example</a></li>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#id6"><button class="toctree-expand" title="Open/close menu"></button>Response</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#object-fields">Object Fields</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#id7">Response Example</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#gettipaccounts"><button class="toctree-expand" title="Open/close menu"></button>getTipAccounts</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#id8">Request</a></li>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#id9">Request Example</a></li>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#id10">Response</a></li>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#response-example-tips">Response Example</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#getinflightbundlestatuses"><button class="toctree-expand" title="Open/close menu"></button>getInflightBundleStatuses</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#id12">Request</a></li>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#id13">Request Example</a></li>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#id14"><button class="toctree-expand" title="Open/close menu"></button>Response</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#id15">Object Fields</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#id16">Response Example</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#getting-started"><button class="toctree-expand" title="Open/close menu"></button>Getting Started</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#key-endpoints-supported-by-these-libraries">Key Endpoints Supported by These Libraries:</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#sandwich-mitigation"><button class="toctree-expand" title="Open/close menu"></button>Sandwich Mitigation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#how-it-works">How It Works</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#important-points">Important Points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#example">Example</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#tips"><button class="toctree-expand" title="Open/close menu"></button>Tips</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#tip-amount"><button class="toctree-expand" title="Open/close menu"></button>🪙 Tip Amount</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#id18">sendTransaction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#id19">sendBundle</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#get-tip-information"><button class="toctree-expand" title="Open/close menu"></button>💸 Get Tip Information</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#rest-api-endpoint-showing-most-recent-tip-amounts">REST API endpoint showing most recent tip amounts:<br></a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#websocket-showing-tip-amounts">WebSocket showing tip amounts:</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#tip-dashboard">Tip Dashboard</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#rate-limits"><button class="toctree-expand" title="Open/close menu"></button>Rate Limits</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#default-limits">Default Limits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#rate-limit-operation">Rate Limit Operation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#exceeding-limits">Exceeding Limits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#authorization-issues">Authorization Issues</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#rate-limits-form">Rate Limits Form</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#troubleshooting"><button class="toctree-expand" title="Open/close menu"></button>Troubleshooting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#priority-fee">Priority Fee</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#id21">Tip Amount</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#bundle-landing">Bundle Landing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#failed-transactions"><button class="toctree-expand" title="Open/close menu"></button>Failed Transactions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#uncled-blocks">Uncled Blocks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#mitigations">Mitigations</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current" aria-expanded="true"><a class="reference internal current" href="#" aria-expanded="true"><button class="toctree-expand" title="Open/close menu"></button>➤ Low Latency Block Updates (ShredStream)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#shreds">Shreds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#setup">Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#jito-shredstream-proxy">Jito ShredStream Proxy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#preparation"><button class="toctree-expand" title="Open/close menu"></button>Preparation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#running-natively">🦾 Running Natively</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#running-via-docker"><button class="toctree-expand" title="Open/close menu"></button>Running via Docker</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#host-networking-recommended">🐳 Host Networking (Recommended)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#bridge-networking">🚝 Bridge Networking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#doublezero-multicast-setup-coming-soon">DoubleZero Multicast Setup (Coming Soon!)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#decoding-shreds">Decoding Shreds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#firewall-configuration">📛 Firewall Configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="https://docs.jito.wtf/legal/"><button class="toctree-expand" title="Open/close menu"></button>⚖️ Legal</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="https://docs.jito.wtf/legal/#terms-of-use"><button class="toctree-expand" title="Open/close menu"></button>Terms of Use</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#introduction">1. Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#the-tools-services">2. The Tools &amp; Services</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#modifications">3. Modifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#your-representations-responsibilities"><button class="toctree-expand" title="Open/close menu"></button>4. Your Representations &amp; Responsibilities</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/legal/#a-your-representations">a. Your Representations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/legal/#b-your-responsibilities">b. Your Responsibilities</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#intellectual-property-rights"><button class="toctree-expand" title="Open/close menu"></button>5. Intellectual Property Rights</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/legal/#a-ownership-license">a. Ownership &amp; License</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/legal/#b-reciprocal-license">b. Reciprocal License</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/legal/#c-jito-trademarks">c. Jito Trademarks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/legal/#d-your-feedback">d. Your Feedback</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#third-party-information-or-services">6. Third Party Information or Services</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#indemnification"><button class="toctree-expand" title="Open/close menu"></button>7. Indemnification</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/legal/#a-general">a. General</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/legal/#b-process">b. Process</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#disclaimers-and-limitations-of-liability"><button class="toctree-expand" title="Open/close menu"></button>8. Disclaimers and Limitations of Liability</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/legal/#a-tools-services">a. Tools &amp; Services</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/legal/#b-other-disclaimers">b. Other Disclaimers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/legal/#c-no-representations-or-warranties">c. No Representations or Warranties</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/legal/#d-limitations-of-liability">d. Limitations of Liability</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#governing-law-dispute-resolution-class-action-waiver"><button class="toctree-expand" title="Open/close menu"></button>9. Governing Law, Dispute Resolution &amp; Class Action Waiver</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/legal/#a-governing-law">a. Governing Law</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/legal/#b-dispute-resolution">b. Dispute Resolution</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/legal/#c-mandatory-arbitration">c. Mandatory Arbitration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/legal/#d-class-action-waiver">d. Class Action Waiver</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#no-relationship">10. No Relationship</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#assignments">11. Assignments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#entire-agreement">12. Entire Agreement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#no-waiver">13. No Waiver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#severability">14. Severability</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#notice">15. Notice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#contact-us">16. Contact Us</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="https://docs.jito.wtf/legal/#privacy-policy"><button class="toctree-expand" title="Open/close menu"></button>Privacy Policy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#data-we-collect">1. Data We Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#use-of-information">2. Use of Information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#sharing-information">3. Sharing Information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#location-of-information">4. Location of Information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#retention-of-information">5. Retention of Information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#access-deletion-choice">6. Access, Deletion, Choice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#childrens-information">7. Children’s Information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#notices">8. Notices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#additional-information-for-certain-jurisdictions"><button class="toctree-expand" title="Open/close menu"></button>9. Additional Information for Certain Jurisdictions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/legal/#california">California</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://docs.jito.wtf/legal/#european-economic-area-the-united-kingdom-and-switzerland">European Economic Area, the United Kingdom, and Switzerland</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="https://docs.jito.wtf/legal/#id1">10. Contact Us</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" style="background: #0a0a0a">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="https://docs.jito.wtf/">Jito Docs</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="https://docs.jito.wtf/" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">➤ Low Latency Block Updates (Shredstream)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="low-latency-block-updates-shredstream">
+<h1>➤ Low Latency Block Updates (Shredstream)<a class="headerlink" href="#low-latency-block-updates-shredstream" title="Link to this heading"></a></h1>
+<p>Jito’s ShredStream service delivers the lowest latency shreds from 
+leaders on the Solana network, optimizing performance for high-frequency
+ trading, validation, and RPC operations. ShredStream ensures minimal 
+latency for receiving shreds, which can save hundreds of milliseconds 
+during trading on Solana—a critical advantage in high-frequency trading 
+environments. Additionally, it provides a redundant shred path for 
+servers in remote locations, enhancing reliability and performance for 
+users operating in less connected regions. This makes ShredStream 
+particularly valuable for traders, validators, and node operators who 
+require the fastest and most reliable data to maintain a competitive 
+edge.</p>
+<section id="shreds">
+<h2>Shreds<a class="headerlink" href="#shreds" title="Link to this heading"></a></h2>
+<p>Shreds are fragments of data used in the Solana blockchain to 
+represent parts of transactions before they are assembled into a full 
+block. When a validator processes transactions, it breaks them down into
+ smaller units called shreds. These shreds are distributed across the 
+network to other validators and nodes, which then reassemble them to 
+form complete blocks.</p>
+<p>Shreds help in fast and efficient data propagation, maintaining 
+Solana’s high throughput and low latency. They also provide redundancy 
+and fault tolerance, ensuring that even if some data is lost or delayed 
+during transmission, the network can still reconstruct the necessary 
+information. Shreds are crucial for enabling Solana’s rapid block times 
+and overall network performance.</p>
+</section>
+<section id="setup">
+<h2>Setup<a class="headerlink" href="#setup" title="Link to this heading"></a></h2>
+</section>
+<section id="jito-shredstream-proxy">
+<h2>Jito ShredStream Proxy<a class="headerlink" href="#jito-shredstream-proxy" title="Link to this heading"></a></h2>
+<p>The proxy client connects to the Jito Block Engine and authenticates 
+using the provided keypair. It sends a heartbeat to keep shreds flowing.
+ Received shreds are distributed to all <code class="docutils literal notranslate"><span class="pre">DEST_IP_PORTS</span></code>. We recommend running a proxy instance for each region where you have RPCs.</p>
+</section>
+<section id="preparation">
+<h2>Preparation<a class="headerlink" href="#preparation" title="Link to this heading"></a></h2>
+<ol class="arabic">
+<li><p>Get your Solana <a class="reference external" href="https://web.miniextensions.com/WV3gZjFwqNqITsMufIEp">public key approved</a></p></li>
+<li><p>Ensure your firewall is open.</p>
+<ul class="simple">
+<li><p>Default port for incoming unicast shreds is <code class="docutils literal notranslate"><span class="pre">20000/udp</span></code>.</p></li>
+<li><p>NAT connections currently not supported.</p></li>
+<li><p>If you use a firewall, see the firewall configuration section</p></li>
+</ul>
+</li>
+<li><p>Find your TVU port</p>
+<ul>
+<li><p>Run get_tvu_port.sh to find your port</p></li>
+<li><p>Example on machine with Solana RPC:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">LEDGER_DIR</span><span class="o">=</span>MY_LEDGER_DIR<span class="p">;</span><span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/jito-labs/shredstream-proxy/master/scripts/get_tvu_port.sh<span class="k">)</span><span class="s2">"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</li>
+<li><p>Example on remote machine (port may differ):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">HOST</span><span class="o">=</span>http://1.2.3.4:8899<span class="p">;</span><span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/jito-labs/shredstream-proxy/master/scripts/get_tvu_port.sh<span class="k">)</span><span class="s2">"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Run via docker or natively and set the following parameters</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">BLOCK_ENGINE_URL</span></code>: https://mainnet.block-engine.jito.wtf</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DESIRED_REGIONS</span></code>: Comma-delimited regions you want to receive shreds from, maximum of 2 regions, anything in excess will be ignored. <a class="reference internal" href="https://docs.jito.wtf/lowlatencytxnsend/#api"><span class="std std-ref">Same regions as for Block Engine</span></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DEST_IP_PORTS</span></code>: Comma-delimited IP:Port combinations to receive shreds on</p></li>
+<li><p>Note: these examples will receive shreds from <code class="docutils literal notranslate"><span class="pre">amsterdam</span></code> and <code class="docutils literal notranslate"><span class="pre">ny</span></code> regions</p></li>
+</ul>
+</li>
+</ol>
+<section id="running-natively">
+<h3>🦾 Running Natively<a class="headerlink" href="#running-natively" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre id="codecell2"><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/jito-labs/shredstream-proxy.git<span class="w"> </span>--recurse-submodules
+
+<span class="nv">RUST_LOG</span><span class="o">=</span>info<span class="w"> </span>cargo<span class="w"> </span>run<span class="w"> </span>--release<span class="w"> </span>--bin<span class="w"> </span>jito-shredstream-proxy<span class="w"> </span>--<span class="w"> </span>shredstream<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--block-engine-url<span class="w"> </span>https://mainnet.block-engine.jito.wtf<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--auth-keypair<span class="w"> </span>my_keypair.json<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--desired-regions<span class="w"> </span>amsterdam,ny<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dest-ip-ports<span class="w"> </span><span class="m">127</span>.0.0.1:8001,10.0.0.1:8001
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+</section>
+<section id="running-via-docker">
+<h2>Running via Docker<a class="headerlink" href="#running-via-docker" title="Link to this heading"></a></h2>
+<p>View logs with <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">logs</span> <span class="pre">-f</span> <span class="pre">jito-shredstream-proxy</span></code></p>
+<section id="host-networking-recommended">
+<h3>🐳 Host Networking (Recommended)<a class="headerlink" href="#host-networking-recommended" title="Link to this heading"></a></h3>
+<p>This exposes all ports, bypassing Docker NAT.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre id="codecell3"><span></span>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span><span class="se">\</span>
+--name<span class="w"> </span>jito-shredstream-proxy<span class="w"> </span><span class="se">\</span>
+--rm<span class="w"> </span><span class="se">\</span>
+--env<span class="w"> </span><span class="nv">RUST_LOG</span><span class="o">=</span>info<span class="w"> </span><span class="se">\</span>
+--env<span class="w"> </span><span class="nv">BLOCK_ENGINE_URL</span><span class="o">=</span>https://mainnet.block-engine.jito.wtf<span class="w"> </span><span class="se">\</span>
+--env<span class="w"> </span><span class="nv">AUTH_KEYPAIR</span><span class="o">=</span>my_keypair.json<span class="w"> </span><span class="se">\</span>
+--env<span class="w"> </span><span class="nv">DESIRED_REGIONS</span><span class="o">=</span>amsterdam,ny<span class="w"> </span><span class="se">\</span>
+--env<span class="w"> </span><span class="nv">DEST_IP_PORTS</span><span class="o">=</span><span class="m">127</span>.0.0.1:8001,10.0.0.1:8001<span class="w"> </span><span class="se">\</span>
+--network<span class="w"> </span>host<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span>/my_keypair.json:/app/my_keypair.json<span class="w"> </span><span class="se">\</span>
+jitolabs/jito-shredstream-proxy<span class="w"> </span>shredstream
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="bridge-networking">
+<h3>🚝 Bridge Networking<a class="headerlink" href="#bridge-networking" title="Link to this heading"></a></h3>
+<p>Use bridge networking in environments where Docker host networking is unavailable. Note: This does <strong>not</strong> work with Multicast. This setup requires manual exposure of <code class="docutils literal notranslate"><span class="pre">SRC_BIND_PORT</span></code>. For shred listeners running locally on the Docker host, use Docker’s bridge IP (typically <code class="docutils literal notranslate"><span class="pre">172.17.0.1</span></code>). For non-local endpoints, use their regular IP addresses. Note that Docker’s bridge IP can vary, so confirm it by running: <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">-brief</span> <span class="pre">address</span> <span class="pre">show</span> <span class="pre">dev</span> <span class="pre">docker0</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre id="codecell4"><span></span>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span><span class="se">\</span>
+--name<span class="w"> </span>jito-shredstream-proxy<span class="w"> </span><span class="se">\</span>
+--rm<span class="w"> </span><span class="se">\</span>
+--env<span class="w"> </span><span class="nv">RUST_LOG</span><span class="o">=</span>info<span class="w"> </span><span class="se">\</span>
+--env<span class="w"> </span><span class="nv">BLOCK_ENGINE_URL</span><span class="o">=</span>https://mainnet.block-engine.jito.wtf<span class="w"> </span><span class="se">\</span>
+--env<span class="w"> </span><span class="nv">AUTH_KEYPAIR</span><span class="o">=</span>my_keypair.json<span class="w"> </span><span class="se">\</span>
+--env<span class="w"> </span><span class="nv">DESIRED_REGIONS</span><span class="o">=</span>amsterdam,ny<span class="w"> </span><span class="se">\</span>
+--env<span class="w"> </span><span class="nv">SRC_BIND_PORT</span><span class="o">=</span><span class="m">20000</span><span class="w"> </span><span class="se">\</span>
+--env<span class="w"> </span><span class="nv">DEST_IP_PORTS</span><span class="o">=</span><span class="m">172</span>.17.0.1:8001,10.0.0.1:8001<span class="w"> </span><span class="se">\</span>
+--network<span class="w"> </span>bridge<span class="w"> </span><span class="se">\</span>
+-p<span class="w"> </span><span class="m">20000</span>:20000/udp<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span>/my_keypair.json:/app/my_keypair.json<span class="w"> </span><span class="se">\</span>
+jitolabs/jito-shredstream-proxy<span class="w"> </span>shredstream
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="doublezero-multicast-setup-coming-soon">
+<h3>DoubleZero Multicast Setup (Coming Soon!)<a class="headerlink" href="#doublezero-multicast-setup-coming-soon" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Multicast shreds are sent over <code class="docutils literal notranslate"><span class="pre">20001/udp</span></code>.</p></li>
+<li><p>Note: this does <strong>not</strong> work with Docker bridge networking</p></li>
+</ul>
+<ol class="arabic">
+<li><p>Install DoubleZero CLI: https://docs.malbeclabs.com/setup/#steps</p></li>
+<li><p>Get authorization from DoubleZero (todo!)</p></li>
+<li><p>Connect to Shredstream multicast group</p>
+<p><code class="docutils literal notranslate"><span class="pre">doublezero</span> <span class="pre">connect</span> <span class="pre">multicast</span> <span class="pre">subscriber</span> <span class="pre">jito-shredstream-mainnet</span></code></p>
+</li>
+<li><p>Verify shreds are being received</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre id="codecell5"><span></span><span class="nv">IP</span><span class="o">=</span><span class="k">$(</span>doublezero<span class="w"> </span>multicast<span class="w"> </span>group<span class="w"> </span>list<span class="w"> </span>--json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.[] | select(.code|startswith("jito-shredstream-mainnet")) | .multicast_ip'</span><span class="k">)</span>
+socat<span class="w"> </span>UDP4-RECVFROM:20001,ip-add-membership<span class="o">=</span><span class="si">${</span><span class="nv">IP</span><span class="si">}</span>:doublezero1<span class="w"> </span>-
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<ol class="arabic simple" start="5">
+<li><p>Start Shredstream Proxy using native or host networking mode (<strong>not</strong> bridge networking), grepping the logs for <code class="docutils literal notranslate"><span class="pre">Multicast</span></code></p></li>
+</ol>
+</section>
+<section id="decoding-shreds">
+<h3>Decoding Shreds<a class="headerlink" href="#decoding-shreds" title="Link to this heading"></a></h3>
+<p>Decoding shreds lets you access transactions without running a full Solana node. Add <code class="docutils literal notranslate"><span class="pre">GRPC_SERVICE_PORT=&lt;PORT&gt;</span></code> environment variable or <code class="docutils literal notranslate"><span class="pre">--grpc-service-port</span> <span class="pre">&lt;PORT&gt;</span></code> arg to start the gRPC server which streams out transactions to gRPC clients. See the <a class="reference external" href="https://github.com/jito-labs/mev-protos/blob/master/shredstream.proto#L48">Entry type</a> of the protobuf for more details. A sample client implementation is available in the <a class="reference external" href="https://github.com/jito-labs/shredstream-proxy/blob/master/examples/deshred.rs">deshred</a> example.</p>
+</section>
+<section id="firewall-configuration">
+<h3>📛 Firewall Configuration<a class="headerlink" href="#firewall-configuration" title="Link to this heading"></a></h3>
+<p>If you use a firewall, allow access to the following IPs:</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Location</p></th>
+<th class="head"><p>IP Addresses</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>🇳🇱 Amsterdam</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">74.118.140.240</span></code>, <code class="docutils literal notranslate"><span class="pre">202.8.8.174</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.42.228</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.43.92</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.55.26</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.42.227</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.43.19</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.55.28</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>🇮🇪 Dublin</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">64.130.61.138</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.61.139</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.61.140</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>🇩🇪 Frankfurt</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">64.130.50.14</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.57.46</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.40.25</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.57.99</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.57.171</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.40.23</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.40.22</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.40.21</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>🇬🇧 London</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">142.91.127.175</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.46.71</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.63.195</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.46.72</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.63.196</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.46.73</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>🇺🇸 New York</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">141.98.216.96</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.51.60</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.34.186</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.34.143</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.34.142</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.34.189</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.34.190</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.34.141</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>🇺🇸 Salt Lake City</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">64.130.53.8</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.53.57</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.53.81</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.53.90</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.53.82</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.33.181</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.33.88</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>🇸🇬 Singapore</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">202.8.11.224</span></code>, <code class="docutils literal notranslate"><span class="pre">202.8.11.173</span></code>, <code class="docutils literal notranslate"><span class="pre">202.8.11.102</span></code>, <code class="docutils literal notranslate"><span class="pre">202.8.11.103</span></code>, <code class="docutils literal notranslate"><span class="pre">202.8.11.104</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>🇯🇵 Tokyo</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">202.8.9.160</span></code>, <code class="docutils literal notranslate"><span class="pre">202.8.9.19</span></code>, <code class="docutils literal notranslate"><span class="pre">202.8.9.22</span></code>, <code class="docutils literal notranslate"><span class="pre">64.130.49.109</span></code>, <code class="docutils literal notranslate"><span class="pre">208.91.109.102</span></code></p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Confirm shreds are reaching your server by inspecting packet flow (default <code class="docutils literal notranslate"><span class="pre">SRC_BIND_PORT</span></code> is <code class="docutils literal notranslate"><span class="pre">20000</span></code>, adjust accordingly):</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre id="codecell6"><span></span>sudo<span class="w"> </span>tcpdump<span class="w"> </span><span class="s1">'udp and dst port 20000'</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>You should see many shreds of ~1200 bytes being received.</p>
+<ol class="arabic simple" start="2">
+<li><p>Ensure your firewall allows UDP packets on your <code class="docutils literal notranslate"><span class="pre">SRC_BIND_PORT</span></code></p></li>
+<li><p>Ensure your RPC is receiving shreds by configuring the <code class="docutils literal notranslate"><span class="pre">SOLANA_METRICS_CONFIG</span></code> in your systemd unit/startup script. Refer to <a class="reference external" href="https://docs.solana.com/clusters">Solana Clusters Documentation</a> for details.
+To verify, query the number of packets received by your RPC before and after configuring ShredStream in InfluxDB:</p></li>
+</ol>
+<div class="highlight-sql notranslate"><div class="highlight"><pre id="codecell7"><span></span><span class="k">SELECT</span><span class="w"> </span><span class="n">shred_count</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="ss">"shred_fetch"</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="k">time</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">now</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="n">h</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell7">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="https://docs.jito.wtf/lowlatencytxnsend/" class="btn btn-neutral float-left" title="⚡ Low Latency Transaction Send" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="https://docs.jito.wtf/legal/" class="btn btn-neutral float-right" title="⚖️ Legal" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2024, Jito Labs.
+      <span class="lastupdated">Last updated on Nov 26, 2025.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+<readthedocs-flyout></readthedocs-flyout><readthedocs-notification class="raised toast"></readthedocs-notification><readthedocs-search class="raised floating"></readthedocs-search><readthedocs-hotkeys></readthedocs-hotkeys></body></html>
